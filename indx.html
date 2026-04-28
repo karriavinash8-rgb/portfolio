@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avinash Karri | Ultra Premium Portfolio 2026</title>
+<meta name="description" content="Avinash Karri Frontend Developer Portfolio 2026">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* ===== PARTICLE BG ===== */
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* ===== PROGRESS BAR ===== */
+#progress{
+position:fixed;
+top:0;
+left:0;
+width:0%;
+height:4px;
+background:linear-gradient(90deg,#00eaff,#8b5cf6,#00eaff);
+z-index:9999;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+z-index:999;
+}
+
+.logo{
+font-size:28px;
+font-weight:800;
+color:#00eaff;
+letter-spacing:1px;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#00eaff;
+}
+
+.theme-btn{
+font-size:20px;
+cursor:pointer;
+color:#00eaff;
+}
+
+/* ===== HERO ===== */
+.hero{
+min-height:100vh;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+padding:0 8%;
+gap:40px;
+}
+
+.hero-left h3{
+font-size:24px;
+font-weight:400;
+color:#ccc;
+margin-bottom:10px;
+}
+
+.hero-left h1{
+font-size:64px;
+line-height:1.1;
+font-weight:800;
+margin-bottom:12px;
+}
+
+.hero-left span{
+color:#00eaff;
+}
+
+.typing{
+font-size:24px;
+color:#8b5cf6;
+height:38px;
+margin-bottom:25px;
+}
+
+.hero-left p{
+color:#bbb;
+line-height:1.8;
+max-width:550px;
+margin-bottom:28px;
+}
+
+.buttons{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 28px;
+border:none;
+border-radius:40px;
+font-weight:700;
+cursor:pointer;
+text-decoration:none;
+transition:.3s;
+display:inline-block;
+}
+
+.primary{
+background:linear-gradient(45deg,#00eaff,#008cff);
+color:black;
+box-shadow:0 0 20px #00eaff;
+}
+
+.secondary{
+border:1px solid #00eaff;
+color:#00eaff;
+background:transparent;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+}
+
+.hero-right{
+display:flex;
+justify-content:center;
+position:relative;
+}
+
+.hero-img{
+width:340px;
+height:340px;
+border-radius:50%;
+object-fit:cover;
+border:5px solid #00eaff;
+box-shadow:0 0 50px #00eaff;
+animation:float 4s ease-in-out infinite;
+}
+
+.ring{
+position:absolute;
+width:390px;
+height:390px;
+border:2px dashed rgba(0,234,255,.4);
+border-radius:50%;
+animation:spin 16s linear infinite;
+}
+
+@keyframes spin{
+100%{transform:rotate(360deg);}
+}
+
+@keyframes float{
+50%{transform:translateY(-15px);}
+}
+
+/* ===== SECTION ===== */
+section{
+padding:90px 8%;
+}
+
+.title{
+font-size:42px;
+text-align:center;
+margin-bottom:50px;
+color:#00eaff;
+font-weight:800;
+}
+
+/* ===== GLASS ===== */
+.glass{
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+border-radius:22px;
+padding:28px;
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+/* ===== ABOUT ===== */
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+/* ===== STATS ===== */
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.stat{
+text-align:center;
+}
+
+.stat h2{
+font-size:42px;
+color:#00eaff;
+}
+
+/* ===== SKILLS ===== */
+.skill{
+margin-bottom:18px;
+}
+
+.skill p{
+margin-bottom:8px;
+}
+
+.bar{
+height:10px;
+background:#111;
+border-radius:20px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+width:0;
+background:linear-gradient(90deg,#00eaff,#8b5cf6);
+transition:2s;
+}
+
+/* ===== SERVICES ===== */
+.grid3{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:22px;
+}
+
+.service{
+text-align:center;
+}
+
+.service i{
+font-size:42px;
+color:#00eaff;
+margin-bottom:14px;
+}
+
+/* ===== PROJECTS ===== */
+.filters{
+text-align:center;
+margin-bottom:30px;
+}
+
+.filters button{
+padding:10px 18px;
+margin:6px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+background:#111;
+color:white;
+}
+
+.filters button.active,
+.filters button:hover{
+background:#00eaff;
+color:black;
+}
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:24px;
+}
+
+.card{
+overflow:hidden;
+transition:.4s;
+transform-style:preserve-3d;
+}
+
+.card:hover{
+transform:translateY(-8px) rotateX(4deg) rotateY(4deg);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:16px;
+margin-bottom:15px;
+}
+
+/* ===== TIMELINE ===== */
+.timeline{
+border-left:3px solid #00eaff;
+padding-left:25px;
+display:grid;
+gap:25px;
+}
+
+.timeline div h4{
+color:#00eaff;
+}
+
+/* ===== CONTACT ===== */
+form{
+display:grid;
+gap:15px;
+}
+
+input,textarea{
+padding:14px;
+border:none;
+border-radius:12px;
+outline:none;
+}
+
+.send{
+background:#00eaff;
+color:black;
+font-weight:700;
+}
+
+/* ===== FOOTER ===== */
+footer{
+padding:30px;
+text-align:center;
+}
+
+footer a{
+margin:0 12px;
+font-size:22px;
+color:#00eaff;
+}
+
+/* ===== LIGHT MODE ===== */
+.light{
+background:#f6f6f6;
+color:#111;
+}
+
+.light nav{
+background:rgba(255,255,255,.8);
+}
+
+.light .glass{
+background:rgba(255,255,255,.8);
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:950px){
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+padding-top:130px;
+}
+
+.hero-left p{
+margin:auto auto 25px;
+}
+
+.buttons{
+justify-content:center;
+}
+
+.about-grid{
+grid-template-columns:1fr;
+}
+
+nav ul{
+display:none;
+}
+
+.hero-left h1{
+font-size:44px;
+}
+
+.hero-img{
+width:260px;
+height:260px;
+}
+
+.ring{
+width:300px;
+height:300px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+<canvas id="canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+<div class="logo">AVINASH</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<div class="theme-btn" onclick="themeToggle()">
+<i class="fa-solid fa-moon"></i>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+<div class="hero-left">
+<h3>Hello, I'm</h3>
+<h1>Avinash <span>Karri</span></h1>
+<div class="typing" id="typing"></div>
+
+<p>
+Frontend Developer passionate about creating premium websites using HTML, CSS, JavaScript and React.js with modern animations and smooth UI experiences.
+</p>
+
+<div class="buttons">
+<a href="./Avinash Resume.pdf" download class="btn primary">Download Resume</a>
+<a href="#projects" class="btn secondary">View Projects</a>
+</div>
+</div>
+
+<div class="hero-right">
+<div class="ring"></div>
+<img src="./image.png" class="hero-img">
+</div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2 class="title">About Me</h2>
+
+<div class="about-grid">
+
+<div class="glass">
+<h3>Who Am I?</h3>
+<br>
+<p>
+B.Sc Computer Science student focused on Frontend Development. I enjoy designing premium interfaces and building responsive websites.
+</p>
+</div>
+
+<div class="glass">
+<h3>Why Hire Me?</h3>
+<br>
+<p>✔ Fast Learner</p>
+<p>✔ Clean Code</p>
+<p>✔ Modern UI Design</p>
+<p>✔ React Ready</p>
+<p>✔ Responsive Websites</p>
+</div>
+
+</div>
+</section>
+
+<!-- STATS -->
+<section>
+<h2 class="title">Achievements</h2>
+
+<div class="stats">
+
+<div class="glass stat">
+<h2 class="count" data-target="12">0</h2>
+<p>Projects</p>
+</div>
+
+<div class="glass stat">
+<h2 class="count" data-target="1500">0</h2>
+<p>Learning Hours</p>
+</div>
+
+<div class="glass stat">
+<h2 class="count" data-target="5">0</h2>
+<p>Clients</p>
+</div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<h2 class="title">Skills</h2>
+
+<div class="glass">
+
+<div class="skill">
+<p>HTML / CSS</p>
+<div class="bar"><div class="fill" data-width="95%"></div></div>
+</div>
+
+<div class="skill">
+<p>JavaScript</p>
+<div class="bar"><div class="fill" data-width="90%"></div></div>
+</div>
+
+<div class="skill">
+<p>React JS</p>
+<div class="bar"><div class="fill" data-width="85%"></div></div>
+</div>
+
+</div>
+</section>
+
+<!-- SERVICES -->
+<section>
+<h2 class="title">Services</h2>
+
+<div class="grid3">
+
+<div class="glass service">
+<i class="fa-solid fa-laptop-code"></i>
+<h3>Website Design</h3>
+</div>
+
+<div class="glass service">
+<i class="fa-brands fa-react"></i>
+<h3>React Apps</h3>
+</div>
+
+<div class="glass service">
+<i class="fa-solid fa-layer-group"></i>
+<h3>Landing Pages</h3>
+</div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2 class="title">Projects</h2>
+
+<div class="filters">
+<button class="active" onclick="filterCards('all',event)">All</button>
+<button onclick="filterCards('react',event)">React</button>
+<button onclick="filterCards('js',event)">JavaScript</button>
+</div>
+
+<div class="projects">
+
+<div class="glass card react">
+<img src="https://wallpaperaccess.com/full/8736646.jpg">
+<h3>Home Foods</h3>
+</div>
+
+<div class="glass card js">
+<img src="./pexels-mediocrememories-1117132.jpg">
+<h3>Movie App</h3>
+</div>
+
+<div class="glass card js">
+<img src="./google-map-features-.jpg">
+<h3>Google Map</h3>
+</div>
+
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section>
+<h2 class="title">Journey</h2>
+
+<div class="glass timeline">
+<div>
+<h4>2022</h4>
+<p>Started B.Sc Computer Science</p>
+</div>
+
+<div>
+<h4>2024</h4>
+<p>Focused on Frontend Development</p>
+</div>
+
+<div>
+<h4>2026</h4>
+<p>Building Professional Career</p>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2 class="title">Contact</h2>
+
+<div class="glass">
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="5" placeholder="Message"></textarea>
+<button class="send">Send Message</button>
+</form>
+</div>
+</section>
+
+<footer>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-github"></i></a>
+<a href="#"><i class="fab fa-linkedin"></i></a>
+
+<p style="margin-top:15px;">© 2026 Avinash Karri</p>
+</footer>
+
+<script>
+/* ===== TYPING ===== */
+const text="Frontend Developer | React.js | JavaScript";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,60);
+}
+}
+type();
+
+/* ===== PROGRESS BAR ===== */
+window.addEventListener("scroll",()=>{
+let win=document.documentElement.scrollTop;
+let height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+let sc=(win/height)*100;
+document.getElementById("progress").style.width=sc+"%";
+});
+
+/* ===== THEME ===== */
+function themeToggle(){
+document.body.classList.toggle("light");
+}
+
+/* ===== SKILL BAR ===== */
+window.addEventListener("scroll",()=>{
+document.querySelectorAll(".fill").forEach(el=>{
+el.style.width=el.dataset.width;
+});
+});
+
+/* ===== COUNTER ===== */
+let counted=false;
+window.addEventListener("scroll",()=>{
+if(window.scrollY>700 && !counted){
+counted=true;
+document.querySelectorAll(".count").forEach(counter=>{
+let target=+counter.dataset.target;
+let c=0;
+let speed=target/100;
+let run=setInterval(()=>{
+c+=speed;
+if(c>=target){
+counter.innerText=target;
+clearInterval(run);
+}else{
+counter.innerText=Math.floor(c);
+}
+},20);
+});
+}
+});
+
+/* ===== FILTER ===== */
+function filterCards(type,event){
+document.querySelectorAll(".filters button").forEach(btn=>btn.classList.remove("active"));
+event.target.classList.add("active");
+
+document.querySelectorAll(".card").forEach(card=>{
+if(type=="all"){
+card.style.display="block";
+}else{
+card.classList.contains(type)?card.style.display="block":card.style.display="none";
+}
+});
+}
+
+/* ===== PARTICLES ===== */
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let arr=[];
+for(let i=0;i<90;i++){
+arr.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2.5,
+dx:(Math.random()-0.5),
+dy:(Math.random()-0.5)
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+arr.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="#00eaff";
+ctx.fill();
+
+p.x+=p.dx;
+p.y+=p.dy;
+
+if(p.x<0||p.x>canvas.width)p.dx*=-1;
+if(p.y<0||p.y>canvas.height)p.dy*=-1;
+});
+
+requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
